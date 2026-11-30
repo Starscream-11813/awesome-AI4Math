@@ -158,6 +158,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[SVAMP](https://arxiv.org/pdf/2103.07191)** — Patel, Bhattamishra, Goyal. *NAACL, 2021.* — paraphrase / distractor / reordering perturbations.
 - **[ParaMAWPS — Math Word Problem Solving by Generating Linguistic Variants](https://aclanthology.org/2023.acl-srw.49.pdf)** — Raiyan et al. *ACL SRW, 2023.*
 - **[GSM-Symbolic](https://arxiv.org/pdf/2410.05229)** — Mirzadeh et al. *arXiv:2410.05229, 2024.* — name/number substitution; ≤65% drop with one irrelevant clause.
+- **[Adversarial Math Word Problem Generation](https://aclanthology.org/2024.findings-emnlp.292.pdf)** — Xie, Huang, Wang, Dhingra. *Findings of EMNLP, 2024.* — AST-based structural numeric edits preserving problem structure and human difficulty.
 - **[Functional benchmarks for robust evaluation](https://arxiv.org/pdf/2402.19450)** — Srivastava et al. *arXiv:2402.19450, 2024.*
 - **[Shortcut learning in deep neural networks](https://www.nature.com/articles/s42256-020-00257-z)** — Geirhos et al. *Nature Machine Intelligence, 2020.*
 
