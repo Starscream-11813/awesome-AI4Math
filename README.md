@@ -354,6 +354,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 
 - **[AI co-mathematician — Accelerating mathematicians with agentic AI](https://arxiv.org/pdf/2605.06651)** — Zheng et al. *arXiv:2605.06651, 2026.* — Google's hierarchical agent workbench; 48% on FrontierMath Tier 4; reports non-trivial contributions to work on Kourovka 21.10, Stirling log-concavity, and a Hamiltonian perturbation lemma.
 - **[Aletheia — Towards autonomous mathematics research](https://arxiv.org/pdf/2602.10177)** — Feng et al. *arXiv:2602.10177, 2026.*
+- **[TheoremOS — Open-Source Collaborative Lean 4 Research Workbench & Modular Runtime](https://github.com/HuggingMath/theorem-os)** — WestlakeNLP (Westlake University). *2026.* — Human-in-the-loop Lean 4 web workbench, CLI, swappable M1–M5 research modules, and zero-trust independent kernel verification (`S3`); 10 official Lean-Eval passes and 29 archived proof trajectories ([archive](https://theoremos.top/en/archive.html)).
 
 ---
 
