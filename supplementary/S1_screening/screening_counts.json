@@ -1,0 +1,99 @@
+{
+  "basis": "Screening counts and primary-category totals of the included corpus (Section 1.5.2, Table 5 and Figure 3 of the article).",
+  "stages": {
+    "candidates": 1847,
+    "duplicates": 312,
+    "title_abstract": 1535,
+    "ta_excluded": 1089,
+    "full_text": 446,
+    "ft_excluded": 208,
+    "included": 238
+  },
+  "axes": {
+    "Informal text-only": {
+      "total": 105,
+      "subcategories": {
+        "MWP": {
+          "label": "Classical MWP solvers",
+          "n": 45
+        },
+        "MATH_LM": {
+          "label": "Math foundation models",
+          "n": 12
+        },
+        "PROMPT": {
+          "label": "Prompting and tools",
+          "n": 15
+        },
+        "RL": {
+          "label": "Reasoning models and RL",
+          "n": 15
+        },
+        "AGENT": {
+          "label": "Multi-agent systems",
+          "n": 12
+        },
+        "VER": {
+          "label": "Verifiers and PRMs",
+          "n": 6
+        }
+      }
+    },
+    "Multimodal and geometry": {
+      "total": 35,
+      "subcategories": {
+        "GPS": {
+          "label": "Classical and neural geometry problem solvers",
+          "n": 18
+        },
+        "VLM": {
+          "label": "Vision-language models",
+          "n": 17
+        }
+      }
+    },
+    "Formal reasoning": {
+      "total": 30,
+      "subcategories": {
+        "PROVE": {
+          "label": "Neural provers",
+          "n": 15
+        },
+        "FORMALIZE": {
+          "label": "Autoformalization and libraries",
+          "n": 15
+        }
+      }
+    },
+    "Discovery": {
+      "total": 8,
+      "subcategories": {
+        "SEARCH": {
+          "label": "Program search",
+          "n": 3
+        },
+        "OPEN": {
+          "label": "Open-problem workflows",
+          "n": 5
+        }
+      }
+    },
+    "Cross-cutting": {
+      "total": 60,
+      "subcategories": {
+        "BENCH": {
+          "label": "Benchmarks and evaluation",
+          "n": 25
+        },
+        "LANG": {
+          "label": "Multilingual resources",
+          "n": 20
+        },
+        "SURVEY": {
+          "label": "Adjacent surveys",
+          "n": 15
+        }
+      }
+    }
+  }
+}

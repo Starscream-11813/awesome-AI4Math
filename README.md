@@ -8,7 +8,7 @@
 <a href="https://arxiv.org/abs/2606.08728"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2606.08728-b31b1b.svg?style=flat"></a>
 <a href="#citation"><img alt="Citation" src="https://img.shields.io/badge/BibTeX-cite-blue.svg?style=flat"></a>
 <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT-green.svg?style=flat"></a>
-<img alt="Last updated" src="https://img.shields.io/badge/last%20updated-July%202026-informational.svg?style=flat">
+<img alt="Last updated" src="https://img.shields.io/badge/last%20updated-December%202026-informational.svg?style=flat">
 <img alt="Papers" src="https://img.shields.io/badge/papers-238-orange.svg?style=flat">
 <img alt="Visitors" src="https://hits.sh/github.com/Starscream-11813/awesome-AI4Math.svg?style=flat&logo=github&label=Visitors&color=b57edc">
 </p>
@@ -21,12 +21,14 @@
 
 ## TL;DR
 
-What began in the mid-1960s as brittle pattern-matching programs for templated arithmetic has — within the past four years — expanded into a landscape of AI systems that solve Olympiad-level problems, formally verify mathematical arguments in Lean 4, and contribute to the resolution of open problems posed by Paul Erdős. This survey provides an integrated account of that arc, connecting the classical MWP lineage, multimodal geometry, formal theorem proving, and verified mathematical discovery through the **reasoning-model era** of 2024–2026.
+A correct answer is weak evidence that a mathematical problem was understood: a word-problem solver can reach the right number through the wrong equation, and a proof assistant can certify a theorem that mistranslates the question. The survey organises six decades of AI for mathematics around one question: **how do systems fuse evidence from problem text, diagrams, formal libraries, sampled candidates, tools, and verifiers into a result that can be trusted?**
 
-**Three things distinguish this survey:**
-1. **Four-axis taxonomy** — informal text, multimodal, formal, discovery — covered as co-equal axes rather than as a single LLM-centric thread.
-2. **Supervision-ladder framework** — a unified reading of the field's progression from hand-coded schemata through formal proof-assistant kernels as a sequence of increasingly informative external verifiers.
-3. **Comprehension–Generation–Verification (CGV) triad** — a refinement of recent two-stage LLM-centric framings, promoting verification from an optional post-hoc filter to a co-equal training-time component.
+**What the survey contributes**
+1. **One lens for four settings.** A comprehension–generation–verification loop and a supervision ladder of increasingly checkable artifacts, applied alike to word problems, geometry and visual mathematics, formal proving, and discovery.
+2. **A cross-setting argument, tested inside each setting.** Each stronger checker certifies more of a derivation and moves the remaining uncertainty to an interface: grounding quantities, parsing diagrams, formalising statements, judging novelty. For example, annotated diagram predicates lift Inter-GPS from 57.5% to 75.0% while annotated text adds 0.5 points, and a published PutnamBench count fell from 49 to 47 when two kernel-checked statements proved misformulated.
+3. **A classification of language-model techniques** by the stage at which they act (inference or training) and the function they serve (comprehension, generation, verification).
+4. **Results reported with their protocols.** Single-sample accuracy, consensus, reranking, and proof-search budgets are kept apart, and every performance number was checked against its primary source ([Supplement S2](supplementary/S2_performance_audit/)).
+5. **Evaluation designs.** Paired evaluations that separate grounding from derivation, and dated novelty audits for discovery claims.
 
 ---
 
@@ -34,8 +36,9 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 
 - [TL;DR](#tldr)
 - [Visual Overview](#visual-overview)
-- [Benchmark Saturation, 2021–2026](#benchmark-saturation-20212026)
-- [The Four Axes](#the-four-axes)
+- [Reported Performance, with Protocols](#reported-performance-with-protocols)
+- [The Four Settings, Compared](#the-four-settings-compared)
+- [Supplementary Materials](#supplementary-materials)
 - [Section I — Math Word Problem Solving](#section-i--math-word-problem-solving)
 - [Section II — The LLM and Reasoning-Model Era](#section-ii--the-llm-and-reasoning-model-era)
 - [Section III — Multimodal & Geometry](#section-iii--multimodal--geometry)
@@ -53,53 +56,108 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 
 ## Visual Overview
 
-**Paradigm chronology** — seven swimlanes from STUDENT (1964) to verified discovery (2026):
+**The comprehension–generation–verification loop.** Comprehension turns a problem into givens, generation proposes an artifact, and verification examines it. Whether the parsed givens are faithful to the problem is a separate judgment, the residual each setting leaves at its interface.
+
+<div align="center">
+<img src="images/cgv_loop.png" alt="The comprehension-generation-verification loop" width="55%">
+</div>
+
+**What each checker certifies**, on the survey's running examples. From answer matching to the Lean kernel, the certified part of the derivation grows and what remains open moves to an interface.
+
+<div align="center">
+<img src="images/checkers.png" alt="What six common checkers certify and leave open" width="100%">
+</div>
+
+**Taxonomy.** Text-only systems divide into the classical word-problem lineage and language-model techniques classified by stage; geometry and visual mathematics divide by the representation in which the givens reach the reasoner.
+
+<div align="center">
+<img src="images/taxonomy.png" alt="A taxonomy of mathematical reasoning systems" width="85%">
+</div>
+
+**Chronology.** Seven paradigm lanes, each station at a system's first public release; dashed arrows join systems that share a method or pipeline, and stars mark IMO medal level.
 
 <div align="center">
 <img src="images/timeline.png" alt="Chronology of AI systems for mathematical reasoning" width="100%">
-<p><em>Figure: Chronology of AI systems for mathematical reasoning, organised as paradigm swimlanes. Early symbolic and statistical MWP solvers (1965–2016, compressed axis) yield to neural expression generators (2017–2020), prompted and tool-augmented LLMs (2021–2023), and the 2024–2026 convergence of RLVR-trained reasoning models, Lean-based proof assistants, multimodal geometers, and verified-discovery systems. Stars mark IMO-medal milestones.</em></p>
 </div>
 
-**Methodology funnel** — 1,847 candidate records → 238 included:
+**Search and screening.** 1,847 candidate records narrow to 238 included records, each assigned one primary category ([Supplement S1](supplementary/S1_screening/) holds the queries, scripts and codebook).
 
 <div align="center">
-<img src="images/survey_methodology_sankey.png" alt="Methodology Sankey diagram" width="80%">
+<img src="images/survey_methodology_sankey.png" alt="Search, screening, and coding of the survey corpus" width="100%">
+</div>
+
+**The verified-discovery pipeline**, with the documented resolution of Erdős problem #728 as its worked case.
+
+<div align="center">
+<img src="images/verified_pipeline.png" alt="The verified-discovery pipeline" width="100%">
 </div>
 
 ---
 
-## Benchmark Saturation, 2021–2026
+## Reported Performance, with Protocols
 
 <div align="center">
-<img src="images/benchmark_trends.png" alt="Benchmark saturation trends" width="100%">
-<p><em>Three patterns: (i) <strong>GSM8K and MATH have effectively saturated</strong> — both clear 95% by 2025; (ii) <strong>AIME 2024, FrontierMath, and PutnamBench show a discontinuity</strong> at the onset of the reasoning-model era; (iii) <strong>formal proving has moved fastest in relative terms</strong> — MiniF2F-test rose from ~25% (2022) to 90.4% on the standard benchmark, with AlphaProof reporting 99.6% on a corrected variant under a much larger TTRL budget; on the full PutnamBench, Goedel-Prover V2 reaches 86/658 (13.1%), while AlphaProof's higher percentage uses a held-out 189-problem test split.</em></p>
+<img src="images/benchmark_trends.png" alt="Reported performance with the protocol behind every point" width="100%">
+<p><em>Reported performance with the protocol behind every point. (a) Final-answer benchmarks: lines join single-answer results, open circles are majority votes, diamonds are best-of-n selections by a learned verifier or ranker. (b) MiniF2F-test (circles) and PutnamBench (squares) by attempt budget. (c) One model under several protocols: protocol alone moves a score by up to 28 points, and two models 19 points apart with one answer both reach 83.3% by consensus.</em></p>
 </div>
 
-| Benchmark | Pre-DL | Seq2Tree | LLM era | Reasoning era |
+| Benchmark | Pre-DL | Early neural | LLM era | Reasoning era |
 |---|---|---|---|---|
-| **MAWPS** | ~60% | 92.0% | >95% | >99% |
-| **GSM8K** | — | 55% | 94.6% *(GPT-4o)* | 97.3% *(Kimi K2)*§ |
-| **MATH-500** | — | 6.9% *(GPT-3)* | 52% *(GPT-4)* | 99.2% *(LongCat-Flash)*§ |
-| **AIME 2024** | — | — | 12% *(GPT-4o)* | 91.6% *(o3)* |
-| **AIME 2025** | — | — | — | 94.6% *(SU-01)* |
-| **GPQA-D** | — | — | 53.6% *(GPT-4o)* | 94.6% *(Claude Mythos)*§ |
-| **FrontierMath** | — | — | <2% *(GPT-4o)* | 48% *(co-math. T4)*† |
-| **MiniF2F-test** | — | — | 50% *(DSP-V1)* | 90.4% *(Goedel-V2-32B)*; 99.6% *(AlphaProof + TTRL)*‡ |
-| **PutnamBench** | — | — | — | 86/658 (13.1%) *(Goedel-V2-32B)* |
-| **IMO-ProofBench** | — | — | — | 80.7% *(GPT-5.5 H)* |
+| **MAWPS** | N/R | 92.0 *(RoBERTa-DeductReasoner; five-fold CV)* | 97.6 *(GPT-4, few-shot CoT; mean over four MAWPS subsets)* | N/R |
+| **Math23K** | 46.0 *(retrieval baseline)* | 85.4 *(Generate & Rank; best of several candidates)* | N/R | N/R |
+| **GSM8K** | — | 55 *(GPT-3 175B with a trained verifier; best of 100)* | 95.9 *(Qwen2.5-Math-72B-Instruct; greedy)* | N/R |
+| **MATH** (full 5,000-problem test) | — | 6.9 *(GPT-2 1.5B, fine-tuned)* | 85.9 *(Qwen2.5-Math-72B-Instruct; greedy)* | N/R |
+| **MATH-500** | — | — | 74.6 *(GPT-4o; pass@1 averaged over samples)* | 97.3 *(DeepSeek-R1; same protocol and evaluator)* |
+| **AIME 2024** | — | — | 9.3 *(GPT-4o; one sample)* | 74.4 *(o1; one sample)* |
+| **AIME 2025** | — | — | — | 92.7 *(o4-mini; high effort, no tools)* |
+| **GPQA-Diamond** | — | — | 49.9 *(GPT-4o; pass@1 averaged)* | 71.5 *(DeepSeek-R1; same protocol and evaluator)* |
+| **FrontierMath** | — | — | <2 *(best model at release; Python tools)* | 47.9 *(AI co-mathematician; Tier 4, 23 of 48; agentic)* |
+| **MiniF2F-test** | — | 41.0 *(HyperTree Proof Search; pass@64, Lean 3)* | 50.0 *(DeepSeek-Prover V1; pass@65,536)* | 92.2 *(Goedel-Prover-V2-32B; pass@8,192)*; 99.6 *(AlphaProof + TTRL; corrected statements)* |
+| **PutnamBench** | — | — | 1 of 640 *(best baseline at release)* | 86 of 657 *(Goedel-Prover-V2-32B; pass@184 with self-correction)*; 462 of 660 *(Hilbert; agentic search)* |
+| **IMO-ProofBench** | — | — | — | 80.7 *(GPT-5.5 High; autograded proofs, as evaluated by the SU-01 authors)* |
 
-<sub>† Tier-4 (research grade); other FrontierMath figures are Tier 1–3 averages. § Provisional, self-reported live-leaderboard snapshot rather than a controlled evaluation. ‡ AlphaProof uses a corrected, expert-formalised MiniF2F variant and multi-day TTRL, so its result is not directly comparable with standard MiniF2F-test runs.</sub>
+<sub>N/R: no traceable result; —: benchmark not yet released. MATH means the full 5,000-problem test set; MATH-500 is the 500-problem subset of Lightman et al. (2023). Within a row, the two right-hand cells share an evaluator and protocol only for MATH-500 and GPQA-Diamond (DeepSeek) and AIME 2024 (OpenAI); both FrontierMath cells were run by Epoch AI, on different tiers and with different tools. The MiniF2F-test and PutnamBench rows repeat points of panel (b): MiniF2F results before 2024 are on its Lean 3 version, and PutnamBench grew from 640 to 660 problems.</sub>
+
+**Later frontier systems, as their developers report them.** These come from different reports and protocols, so they are not ranked against each other or against the table above. Mean@k averages the accuracy of k samples; it is neither a vote nor pass@k.
+
+| System | Report | Benchmark and setting | Score |
+|---|---|---|---:|
+| [Kimi K2 Instruct](https://arxiv.org/pdf/2507.20534) | Jul 2025 | MATH-500; non-thinking, 8K output tokens | 97.4 |
+| [LongCat-Flash-Thinking](https://arxiv.org/pdf/2509.18883) | Sep 2025 | MATH-500, Mean@1 | 99.2 |
+| | | AIME 2025, Mean@32 | 90.6 |
+| [Gemini 3 Pro (preview)](https://storage.googleapis.com/deepmind-media/gemini/gemini_3_pro_model_evaluation.pdf) | Nov 2025 | AIME 2025, pass@1, no tools | 95.0 |
+| | | AIME 2025, pass@1, code execution | 100 |
+| | | GPQA-Diamond, pass@1, no tools | 91.9 |
+| [GPT-5.2 Pro](https://openai.com/index/introducing-gpt-5-2/) | Dec 2025 | AIME 2025, no tools, xhigh effort | 100.0 |
+| | | GPQA-Diamond, no tools, xhigh effort | 93.2 |
+| [Claude Mythos Preview](https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf) | Apr 2026 | GPQA-Diamond, maximum effort, mean of 5 trials | 94.55 |
+
+Within one model the protocol can matter as much as the model: SU-01 rises from 57.6% to 70.2% on IMO-ProofBench with test-time scaling, and Gemini 3 Pro gains five points on AIME 2025 from code execution alone. The source, protocol, and split of every value are in [Supplement S2](supplementary/S2_performance_audit/).
 
 ---
 
-## The Four Axes
+## The Four Settings, Compared
 
-| Axis | Defining task | Representative artefact | Verifier |
-|---|---|---|---|
-| **Informal text-only** | MWPs, competition QA | Numeric answer, CoT trace | Exact-match / answer parser |
-| **Multimodal & geometry** | Diagram + text problems | Construction, proof sketch | Symbolic geometry solver, MLLM grader |
-| **Formal proving** | Theorems in Lean / Coq / Isabelle | Tactic script, proof term | Proof-assistant kernel |
-| **Mathematical discovery** | Open problems, improved bounds | Program, construction, verified theorem | Domain evaluator + Lean kernel + expert audit |
+The survey's cross-domain comparison. The tool-integrated row is a mechanism that cuts across the informal settings.
+
+| Setting | Givens → generated object | Checks that apply | What a pass establishes | What can survive the check, and a diagnostic |
+|---|---|---|---|---|
+| **Math word problems & competition QA** | Narrative text and its quantities → numeric answer, expression, or rationale | Answer match | The final value matches the reference | A wrong parse can reach the right number; perturb a rate or add a distractor and inspect the expression |
+| **Tool-integrated math** | Text → program or mixed language–program trace | Answer match, interpreter | The program yields its result under the interpreter's semantics | A program can faithfully solve a misread problem; vary one quantity and check that the program changes accordingly |
+| **Geometry & visual math** | Text with a diagram, chart, or premises → predicates and a derivation, or an answer | Answer match, symbolic engine, human review | With a symbolic engine, the target follows from the extracted or supplied predicates; with answer matching, only the final value agrees | A misread label or scale yields a valid derivation of the wrong problem; compare parsed with annotated givens and ablate the image |
+| **Formal theorem proving** | Formal statement → proof; or informal statement → formal statement and proof | Proof-assistant kernel, human review | The fixed formal statement is derivable from the stated library and axioms, with no placeholder left | The statement may weaken or misstate the informal claim; review quantifiers and hypotheses against the source |
+| **Discovery & open problems** | Objective and constraints → construction, counterexample, program, or formalised theorem | Evaluator code, kernel, human review | A construction is feasible and attains its score, or a stated bound is proved | A valid result may reproduce a known bound or theorem; compare with dated prior results under identical constraints |
+
+---
+
+## Supplementary Materials
+
+| Folder | Contents |
+|---|---|
+| [`supplementary/S1_screening/`](supplementary/S1_screening/) | **Supplement S1.** The query for each database and task block (50 queries), scripts that run the arXiv and ACL Anthology searches and import Scopus, Web of Science, and IEEE Xplore exports, a screening ledger that checks every decision against the identifiers it was prepared with, the codebook of fifteen primary categories, and six worked examples. Standard-library Python only. |
+| [`supplementary/S2_performance_audit/`](supplementary/S2_performance_audit/) | **Supplement S2.** A row for every checked performance number: its value in arXiv v4, the value in its primary source with protocol, split, and locator, the outcome of the check, and where it sits in the current version; plus every point of the performance figure. |
+
+The same files are attached to the arXiv record as ancillary files.
 
 ---
 
@@ -128,7 +186,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[Parsing algebraic word problems into equations](https://aclanthology.org/Q15-1042.pdf)** — Koncel-Kedziorski et al. *TACL, 2015.*
 - **[A goal-driven tree-structured neural model for math word problems (GTS)](https://www.ijcai.org/proceedings/2019/0736.pdf)** — Xie & Sun. *IJCAI, 2019.*
 - **[Tree-structured decoding for solving math word problems](https://aclanthology.org/D19-1241.pdf)** — Liu et al. *EMNLP-IJCNLP, 2019.*
-- **[Graph2Tree — Graph-to-tree learning for solving math word problems](https://aclanthology.org/2020.acl-main.362.pdf)** — Zhang et al. *ACL, 2020.*
+- **[Graph2Tree — Graph-to-tree learning for solving math word problems](https://aclanthology.org/2020.acl-main.362.pdf)** — Zhang et al. *ACL, 2020.* — a quantity cell graph (numbers to their words) and a quantity comparison graph (larger to smaller number); 77.4% on Math23K with the two kept separate, 76.4% merged.
 - **[A knowledge-aware sequence-to-tree network](https://aclanthology.org/2020.emnlp-main.579.pdf)** — Wu et al. *EMNLP, 2020.*
 - **[Teacher–student networks with multiple decoders](https://www.ijcai.org/proceedings/2020/0555.pdf)** — Zhang et al. *IJCAI, 2020.*
 - **[Improving MWPs with pre-trained knowledge and hierarchical reasoning](https://aclanthology.org/2021.emnlp-main.272.pdf)** — Yu et al. *EMNLP, 2021.*
@@ -160,12 +218,13 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[GSM-Symbolic](https://arxiv.org/pdf/2410.05229)** — Mirzadeh et al. *arXiv:2410.05229, 2024.* — name/number substitution; ≤65% drop with one irrelevant clause.
 - **[Functional benchmarks for robust evaluation](https://arxiv.org/pdf/2402.19450)** — Srivastava et al. *arXiv:2402.19450, 2024.*
 - **[Shortcut learning in deep neural networks](https://www.nature.com/articles/s42256-020-00257-z)** — Geirhos et al. *Nature Machine Intelligence, 2020.*
+- **[MathCheck — Evaluating mathematical reasoning with a checklist](https://arxiv.org/pdf/2407.08733)** — Zhou et al. *ICLR, 2025.*
 
 ---
 
 ## Section II — The LLM and Reasoning-Model Era
 
-> This section corresponds to the **LLMs & Agents** and **Reasoning & Verification** bands of the chronology figure.
+> This section corresponds to the **Prompted & Tool-augmented LLMs** and **Reasoning Models & Agents** lanes of the chronology figure.
 
 ### Prompting-Era Innovations
 
@@ -184,6 +243,11 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[ToRA — Tool-Integrated Reasoning Agent](https://arxiv.org/pdf/2309.17452)** — Gou et al. *ICLR, 2024.*
 - **[Chameleon — Plug-and-play compositional reasoning with LLMs](https://arxiv.org/pdf/2304.09842)** — Lu et al. *NeurIPS, 2023.* — LLM planner composes external tools for ScienceQA and TabMWP.
 - **[Code to think, think to code](https://arxiv.org/pdf/2502.19411)** — Yang et al. *arXiv:2502.19411, 2025.* — survey of code-enhanced reasoning.
+- **[MathCoder — Seamless code integration in LLMs for enhanced mathematical reasoning](https://arxiv.org/pdf/2310.03731)** — Wang et al. *ICLR, 2024.*
+- **[CodePlan — Scaling code-form planning](https://arxiv.org/pdf/2409.12452)** — Wen et al. *arXiv:2409.12452, 2024.*
+- **[INC-Math — Integrating natural language and code for mathematical reasoning](https://arxiv.org/pdf/2409.19381)** — Xiong et al. *arXiv:2409.19381, 2024.*
+- **[Chain of Code — Reasoning with a language model-augmented code emulator](https://arxiv.org/pdf/2312.04474)** — Li et al. *ICML, 2024.*
+- **[Code Prompting — A neural symbolic method for complex reasoning](https://arxiv.org/pdf/2305.18507)** — Hu et al. *arXiv:2305.18507, 2023.*
 
 ### Self-Improvement & Bootstrapping
 
@@ -208,6 +272,9 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[MALT — Multi-agent LLM training](https://arxiv.org/pdf/2412.01928)** — Motwani et al. *COLM, 2025.*
 - **[MATTRL — Collaborative test-time RL for reasoning](https://arxiv.org/pdf/2601.09667)** — Hu et al. *arXiv:2601.09667, 2026.*
 - **[LLM-based Multi-Agents: A Survey](https://arxiv.org/pdf/2402.01680)** — Guo et al. *arXiv:2402.01680, 2024.*
+- **[MAGDi — Structured distillation of multi-agent interaction graphs](https://arxiv.org/pdf/2402.01620)** — Chen et al. *ICML, 2024.*
+- **[DMAD — Breaking mental set through diverse multi-agent debate](https://proceedings.iclr.cc/paper_files/paper/2025/hash/3de667dab3b3d812583abc0a786139a0-Abstract-Conference.html)** — Liu et al. *ICLR, 2025.*
+- **[Latent Agents — Internalized multi-agent debate](https://arxiv.org/pdf/2604.24881)** — Yi et al. *arXiv:2604.24881, 2026.*
 
 ### Math-Specialized Foundation Models
 
@@ -219,6 +286,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[MetaMath](https://arxiv.org/pdf/2309.12284)** — Yu et al. *ICLR, 2024.*
 - **[MAmmoTH](https://arxiv.org/pdf/2309.05653)** — Yue et al. *ICLR, 2024.*
 - **[WizardMath](https://arxiv.org/pdf/2308.09583)** — Luo et al. *arXiv:2308.09583, 2023.*
+- **[MathCoder2 — Continued pretraining on model-translated mathematical code](https://arxiv.org/pdf/2410.08196)** — Lu et al. *ICLR, 2025.*
 
 ### Process / Outcome Reward Models
 
@@ -226,6 +294,8 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[Let's verify step by step (PRM800K)](https://arxiv.org/pdf/2305.20050)** — Lightman et al. *ICLR, 2024.*
 - **[Math-Shepherd — Verify and reinforce without human annotations](https://aclanthology.org/2024.acl-long.510.pdf)** — Wang et al. *ACL, 2024.*
 - **[OmegaPRM — Automated process supervision](https://arxiv.org/pdf/2406.06592)** — Luo et al. *arXiv:2406.06592, 2024.*
+- **[TinyV — Reducing false negatives in verification improves RL](https://arxiv.org/pdf/2505.14625)** — Xu et al. *arXiv:2505.14625, 2025.* — 38.5% of rejected responses were correct.
+- **[From accuracy to robustness — Rule- and model-based verifiers in mathematical reasoning](https://arxiv.org/pdf/2505.22203)** — Huang et al. *arXiv:2505.22203, 2025.*
 
 ### Reasoning Models (o-series, R1, Kimi k1.5, SU-01, …)
 
@@ -234,7 +304,15 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[Kimi k1.5 — Scaling RL with LLMs](https://arxiv.org/pdf/2501.12599)** — Kimi Team. *arXiv:2501.12599, 2025.*
 - **[s1 — Simple test-time scaling](https://arxiv.org/pdf/2501.19393)** — Muennighoff et al. *arXiv:2501.19393, 2025.*
 - **[Scaling LLM test-time compute optimally](https://arxiv.org/pdf/2408.03314)** — Snell et al. *arXiv:2408.03314, 2024.*
-- **[SU-01 — Gold-medal-level olympiad reasoning via simple and unified scaling](https://arxiv.org/pdf/2605.13301)** — Li, Zhan, Zhang et al. *arXiv:2605.13301, 2026.* — 30B-A3B model, gold on IMO 2025 (35/42) and USAMO 2026 (35/42).
+- **[SU-01 — Gold-medal-level olympiad reasoning via simple and unified scaling](https://arxiv.org/pdf/2605.13301)** — Li, Zhan, Zhang et al. *arXiv:2605.13301, 2026.* — 30B-A3B model, gold on IMO 2025 (35/42) and USAMO 2026 (35/42). IMO-ProofBench 57.6% → 70.2% with test-time scaling.
+- **[Introducing OpenAI o3 and o4-mini](https://openai.com/index/introducing-o3-and-o4-mini/)** — OpenAI. *April 2025.*
+- **[Qwen3 technical report](https://arxiv.org/pdf/2505.09388)** — Yang et al. *arXiv:2505.09388, 2025.*
+- **[DeepScaleR — Surpassing o1-preview with a 1.5B model by scaling RL](https://pretty-radio-b75.notion.site/DeepScaleR-Surpassing-O1-Preview-with-a-1-5B-Model-by-Scaling-RL-19681902c1468005bed8ca303013a4e2)** — Luo et al. *Berkeley blog, 2025.*
+- **[Kimi K2 — Open agentic intelligence](https://arxiv.org/pdf/2507.20534)** — Kimi Team. *arXiv:2507.20534, 2025.*
+- **[LongCat-Flash-Thinking — Technical report](https://arxiv.org/pdf/2509.18883)** — Meituan LongCat Team. *arXiv:2509.18883, 2025.*
+- **[Gemini 3 Pro — Model evaluation](https://storage.googleapis.com/deepmind-media/gemini/gemini_3_pro_model_evaluation.pdf)** — Google DeepMind. *November 2025.*
+- **[Introducing GPT-5.2](https://openai.com/index/introducing-gpt-5-2/)** — OpenAI. *December 2025.*
+- **[System card — Claude Mythos Preview](https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf)** — Anthropic. *April 2026.*
 
 ### RL Algorithms for Reasoning
 
@@ -285,9 +363,14 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[MINT-CoT — Interleaved visual tokens in mathematical CoT](https://arxiv.org/pdf/2506.05331)** — Chen et al. *NeurIPS, 2025.*
 - **[R1-V — Reinforcing super generalization ability in VLMs with less than \$3](https://github.com/Deep-Agent/R1-V)** — Chen et al. *GitHub release, 2025.*
 - **[MM-Eureka — Visual aha moment via rule-based RL](https://arxiv.org/pdf/2503.07365)** — Meng et al. *arXiv:2503.07365, 2025.*
-- **[GeoGRPO — Investigating the Stepwise-GRPO enhancement in RLHF](https://link.springer.com/chapter/10.1007/978-3-032-09368-4_21)** — Liang et al. *ICDAR 2025 Workshops, LNCS 16225.* — 80.6 GeoQA / 73.4 MathVista.
+- **[GeoGRPO — Investigating the Stepwise-GRPO enhancement in RLHF](https://link.springer.com/chapter/10.1007/978-3-032-09368-4_21)** — Liang et al. *ICDAR 2025 Workshops, LNCS 16225.* — 80.6 on GeoQA under its own protocol.
 - **[Qwen2-VL](https://arxiv.org/pdf/2409.12191)** — Wang et al. *arXiv:2409.12191, 2024.*
 - **[Qwen2.5-VL](https://arxiv.org/pdf/2502.13923)** — Bai et al. *arXiv:2502.13923, 2025.*
+- **[Math-LLaVA — Bootstrapping mathematical reasoning for multimodal LLMs](https://arxiv.org/pdf/2406.17294)** — Shi et al. *Findings of EMNLP, 2024.*
+- **[Visual Sketchpad — Sketching as a visual chain of thought](https://arxiv.org/pdf/2406.09403)** — Hu et al. *NeurIPS, 2024.*
+- **[InternVL2-MPO — Mixed preference optimisation for multimodal reasoning](https://arxiv.org/pdf/2411.10442)** — Wang et al. *arXiv:2411.10442, 2024.*
+- **[R-CoT — Theorem-validated reverse chain-of-thought problem generation](https://arxiv.org/pdf/2410.17885)** — Deng et al. *arXiv:2410.17885, 2024.*
+- **[Mulberry — o1-like reasoning and reflection via collective MCTS](https://arxiv.org/pdf/2412.18319)** — Yao et al. *arXiv:2412.18319, 2024.*
 
 ---
 
@@ -308,18 +391,23 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 ### Whole-Proof Generation
 
 - **[Lean-STaR — Learning to interleave thinking and proving](https://arxiv.org/pdf/2407.10040)** — Lin et al. *ICLR, 2025.* — 46.3% Pass@64 on miniF2F.
-- **[InternLM2-Math-Plus](https://arxiv.org/pdf/2402.06332)** — Ying et al. *2024.* — 43.4% Pass@32 on miniF2F.
+- **[InternLM2-Math-Plus](https://arxiv.org/pdf/2402.06332)** — Ying et al. *2024.* — 43.4% on miniF2F with one best-first search.
 - **[DeepTheorem — Theorem proving via NL + RL](https://arxiv.org/pdf/2505.23754)** — Zhang et al. *arXiv:2505.23754, 2025.*
+
+### Informal–Formal Agentic Pipelines
+
+- **[Hilbert — Recursively building formal proofs with informal reasoning](https://arxiv.org/pdf/2509.22819)** — Varambally et al. *ICLR, 2026.* — 99.2% miniF2F; 462/660 PutnamBench.
 
 ### Expert Iteration + RL Provers
 
 - **[DeepSeek-Prover V1](https://arxiv.org/pdf/2405.14333)** — Xin et al. *arXiv:2405.14333, 2024.* — 50.0% miniF2F (Pass@65k).
 - **[DeepSeek-Prover V1.5](https://arxiv.org/pdf/2408.08152)** — Xin et al. *ICLR, 2025.* — 63.5% miniF2F via RMaxTS.
-- **[DeepSeek-Prover V2](https://arxiv.org/pdf/2504.21801)** — Ren et al. *arXiv:2504.21801, 2025.* — 88.9% miniF2F, 49/658 PutnamBench (671B).
+- **[DeepSeek-Prover V2](https://arxiv.org/pdf/2504.21801)** — Ren et al. *arXiv:2504.21801, 2025.* — 88.9% miniF2F; 47/658 PutnamBench (671B, pass@1,024) after the July 2025 revision withdrew two solves of misformulated statements.
 - **[Kimina-Prover Preview](https://arxiv.org/pdf/2504.11354)** — Wang et al. *arXiv:2504.11354, 2025.* — 80.7% miniF2F (72B).
-- **[Goedel-Prover V1](https://arxiv.org/pdf/2502.07640)** — Lin et al. *arXiv:2502.07640, 2025.* — 57.6% miniF2F, 7/658 PutnamBench.
-- **[Goedel-Prover V2](https://arxiv.org/pdf/2508.03613)** — Lin et al. *arXiv:2508.03613, 2025.* — 90.4% miniF2F, 86/658 PutnamBench (32B).
+- **[Goedel-Prover V1](https://arxiv.org/pdf/2502.07640)** — Lin et al. *arXiv:2502.07640, 2025.* — 57.6% miniF2F (pass@32), 7/644 PutnamBench (pass@512).
+- **[Goedel-Prover V2](https://arxiv.org/pdf/2508.03613)** — Lin et al. *arXiv:2508.03613, 2025.* — 90.4% miniF2F (pass@32, self-correction), 86/657 PutnamBench (32B, pass@184 with self-correction).
 - **[AlphaProof — Olympiad-level formal reasoning with RL](https://www.nature.com/articles/s41586-025-09833-y)** — Hubert et al. *Nature 651, 2026.* — silver-tier IMO 2024 (28/42, including P6).
+- **[Formal mathematics statement curriculum learning](https://arxiv.org/pdf/2202.01344)** — Polu et al. *ICLR, 2023.* — 36.6% miniF2F at pass@64 (Lean 3).
 - **[Aristotle — IMO-level automated theorem proving](https://arxiv.org/pdf/2510.01346)** — Achim et al. *arXiv:2510.01346, 2025.* — used in Erdős solves.
 
 ### Autoformalisation & Library Building
@@ -332,7 +420,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 
 ### Compiler-Guided Repair
 
-- **[APOLLO — Automated LLM and Lean collaboration for advanced formal reasoning](https://arxiv.org/pdf/2505.05758)** — Ospanov, Farnia, Yousefzadeh. *NeurIPS, 2025.* — 84.9% miniF2F at <8B.
+- **[APOLLO — Automated LLM and Lean collaboration for advanced formal reasoning](https://arxiv.org/pdf/2505.05758)** — Ospanov, Farnia, Yousefzadeh. *NeurIPS, 2025.* — 84.9% miniF2F with Goedel-Prover-V2-8B at 63 samples on average.
 
 ---
 
@@ -343,17 +431,21 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[FunSearch — Mathematical discoveries from program search](https://www.nature.com/articles/s41586-023-06924-6)** — Romera-Paredes et al. *Nature 625, 2024.* — cap-set + bin-packing.
 - **[AlphaEvolve — A coding agent for scientific and algorithmic discovery](https://arxiv.org/pdf/2506.13131)** — Novikov et al. *arXiv:2506.13131, 2025.* — improved Strassen on 4×4 complex matrices (48 mult.).
 - **[Mathematical exploration and discovery at scale](https://arxiv.org/pdf/2511.02864)** — Georgiev, Gómez-Serrano, Tao, Wagner. *arXiv:2511.02864, 2025.* — 67 problems across analysis, combinatorics, geometry, number theory.
+- **[TTT-Discover — Learning to discover at test time](https://arxiv.org/pdf/2601.16175)** — Yuksekgonul et al. *arXiv:2601.16175, 2026.* — the 0.380876 minimum-overlap construction.
 
 ### Erdős Workflow & AI-Assisted Solves
 
-- **[The Erdős Problems Website](https://www.erdosproblems.com/)** — Bloom. *2024.* — 1,133 catalogued conjectures.
+- **[The Erdős Problems Website](https://www.erdosproblems.com/)** — Bloom. *2024.* — 1,133 problems listed in January 2026.
 - **[AI Contributions to Erdős Problems](https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems)** — Alexeev et al. *community wiki, 2025–2026.* — solves of #1026, #728, #729, #397.
 - **[Aristotle (used by B. Alexeev for #1026)](https://arxiv.org/pdf/2510.01346)** — Achim et al. *2025.*
+- **[Resolution of Erdős problem #728 — A write-up of Aristotle's Lean proof](https://arxiv.org/pdf/2601.07421)** — Sothanaphan. *arXiv:2601.07421, 2026.*
+- **[On AI tools and the problems listed as open in the Erdős database](https://mathstodon.xyz/@tao/115788262274999408)** — Tao. *Mathstodon, December 2025.*
 
 ### Research Workbench Mode
 
-- **[AI co-mathematician — Accelerating mathematicians with agentic AI](https://arxiv.org/pdf/2605.06651)** — Zheng et al. *arXiv:2605.06651, 2026.* — Google's hierarchical agent workbench; 48% on FrontierMath Tier 4; reports non-trivial contributions to work on Kourovka 21.10, Stirling log-concavity, and a Hamiltonian perturbation lemma.
+- **[AI co-mathematician — Accelerating mathematicians with agentic AI](https://arxiv.org/pdf/2605.06651)** — Zheng et al. *arXiv:2605.06651, 2026.* — Google's hierarchical agent workbench; 23 of 48 FrontierMath Tier 4 problems in a run by Epoch AI; reports non-trivial contributions to work on Kourovka 21.10, Stirling log-concavity, and a Hamiltonian perturbation lemma.
 - **[Aletheia — Towards autonomous mathematics research](https://arxiv.org/pdf/2602.10177)** — Feng et al. *arXiv:2602.10177, 2026.*
+- **[Local Bernstein theory, and lower bounds for Lebesgue constants](https://arxiv.org/pdf/2603.21453)** — Tao. *arXiv:2603.21453, 2026.* — AlphaEvolve experiments and a ChatGPT-proved factor bound.
 
 ---
 
@@ -388,6 +480,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 | **FrontierMath** | ~350 | 2024 | [PDF](https://arxiv.org/pdf/2411.04872) |
 | **MathArena** | 149+/yr (live) | 2025 | [PDF](https://arxiv.org/pdf/2505.23281) |
 | **IMO-ProofBench** | 60 | 2025 | [PDF](https://arxiv.org/pdf/2511.01846) |
+| **Putnam-AXIOM** | 522 + 100 functional variants | 2025 | [PDF](https://arxiv.org/pdf/2508.08292) |
 
 ### Multilingual Math
 
@@ -422,7 +515,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 | GeoShader | 102 | 2017 | [PDF](https://cdn.aaai.org/ocs/15416/15416-68619-1-PB.pdf) |
 | GEOS-OS | 2,235 | 2017 | [PDF](https://aclanthology.org/S17-1029.pdf) |
 | Geometry3K | 3,002 | 2021 | [PDF](https://arxiv.org/pdf/2105.04165) |
-| GeoQA | 4,998 | 2021 | [PDF](https://arxiv.org/pdf/2105.14517) |
+| GeoQA | 5,010 | 2021 | [PDF](https://arxiv.org/pdf/2105.14517) |
 | GeoQA+ | 12,054 | 2022 | [paper](https://aclanthology.org/2022.coling-1.130/) |
 | UniGeo | 14,541 | 2022 | [PDF](https://arxiv.org/pdf/2212.02746) |
 | PGPS9K | 9,022 | 2023 | [PDF](https://www.ijcai.org/proceedings/2023/0376.pdf) |
@@ -435,21 +528,23 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 ### Formal Proving
 
 - **[MiniF2F](https://arxiv.org/pdf/2109.00110)** — Zheng, Han, Polu. *2022.* — 488 problems, 4 proof systems.
-- **[ProofNet](https://arxiv.org/pdf/2302.12433)** — Azerbayev et al. *2023.* — 371 undergrad theorems with informal/formal pairs.
-- **[PutnamBench](https://arxiv.org/pdf/2407.11214)** — Tsoukalas et al. *NeurIPS D&B, 2024.* — 658 Putnam competition problems.
-- **[Lean Workbook](https://arxiv.org/pdf/2406.03847)** — Ying et al. *NeurIPS D&B, 2024.* — 57,231 autoformalised problems.
+- **[ProofNet](https://arxiv.org/pdf/2302.12433)** — Azerbayev et al. *2023.* — 371 undergraduate theorems as Lean statements with informal statements and proofs (185 validation, 186 test).
+- **[PutnamBench](https://arxiv.org/pdf/2407.11214)** — Tsoukalas et al. *NeurIPS D&B, 2024.* — Putnam problems 1962–2023; the Lean release has grown from 640 to 660 problems.
+- **[Lean Workbook](https://arxiv.org/pdf/2406.03847)** — Ying et al. *NeurIPS D&B, 2024.* — 57,231 autoformalised statements; whole-proof search proved 4,898 at pass@1,024.
 - **[DeepTheorem](https://arxiv.org/pdf/2505.23754)** — Zhang et al. *2025.* — 121K NL+formal proofs.
 
 ### Frontier & Live
 
 - **[FrontierMath](https://arxiv.org/pdf/2411.04872)** — Glazer et al. *arXiv:2411.04872, 2024.* — research-grade, private solutions.
 - **[HLE — Humanity's Last Exam](https://doi.org/10.1038/s41586-025-09962-4)** — CAIS, Scale AI, HLE consortium. *Nature 649, 2026.* — 2,500 expert-authored items.
-- **[MathArena](https://arxiv.org/pdf/2505.23281)** — Balunović et al. *arXiv:2505.23281, 2025.* — live contamination-free leaderboard.
+- **[MathArena](https://arxiv.org/pdf/2505.23281)** — Balunović et al. *arXiv:2505.23281, 2025.* — evaluates models on competitions held after their release.
 - **[MMLU](https://arxiv.org/pdf/2009.03300)** — Hendrycks et al. *ICLR, 2021.*
 - **[MMLU-Pro](https://arxiv.org/pdf/2406.01574)** — Wang et al. *NeurIPS D&B, 2024.*
 - **[GPQA](https://arxiv.org/pdf/2311.12022)** — Rein et al. *arXiv:2311.12022, 2023.*
 - **[SuperGPQA](https://arxiv.org/pdf/2502.14739)** — M-A-P Team. *arXiv:2502.14739, 2025.*
 - **[LiveBench](https://arxiv.org/pdf/2406.19314)** — White et al. *ICLR, 2025.*
+- **[LiveMathematicianBench — Mathematician-level reasoning with proof sketches](https://arxiv.org/pdf/2604.01754)** — He et al. *arXiv:2604.01754, 2026.*
+- **[RealMath — A continuous benchmark on research-level mathematics](https://arxiv.org/pdf/2505.12575)** — Zhang et al. *NeurIPS, 2025.*
 
 ### Process / Verifier Data
 
@@ -464,6 +559,7 @@ What began in the mid-1960s as brittle pattern-matching programs for templated a
 - **[SciBench](https://arxiv.org/pdf/2307.10635)** — Wang et al. *ICML, 2024.* — 869 college-level physics/chemistry/calculus problems.
 - **[SciEval](https://arxiv.org/pdf/2308.13149)** — Sun et al. *AAAI, 2024.* — 18K research-paper comprehension + experimental reasoning items.
 - **[ScienceQA](https://arxiv.org/pdf/2209.09513)** — Lu et al. *NeurIPS, 2022.* — 21K multimodal grade-school science items.
+- **[ResearchBench — Scientific discovery via inspiration-based task decomposition](https://arxiv.org/pdf/2503.21248)** — Liu et al. *arXiv:2503.21248, 2025.*
 
 ---
 
@@ -474,12 +570,12 @@ Topics treated in the survey's failure-mode section:
 - **Robustness and spurious correlations** — Patel 2021 ([SVAMP](https://arxiv.org/pdf/2103.07191)), Mirzadeh 2024 ([GSM-Symbolic](https://arxiv.org/pdf/2410.05229)).
 - **Metric mismatch and path optimality** — Pass@1 vs Pass@k vs proof compilation; recommend reporting a process-sensitive measure alongside answer accuracy.
 - **Benchmark contamination and the race to saturation** — [MathArena](https://arxiv.org/pdf/2505.23281) evidence of 10–20pp inflation on AIME 2024 vs AIME 2025.
-- **Reward hacking in RLVR training**.
+- **Reward hacking in RLVR training** — false negatives of rule-based graders ([TinyV](https://arxiv.org/pdf/2505.14625)), exploitable model-based verifiers ([Huang et al.](https://arxiv.org/pdf/2505.22203)), and a Lean interface bug that let unfinished proofs pass ([DeepSeek-Prover-V2, July 2025 revision](https://arxiv.org/pdf/2504.21801v2)).
 - **Multimodal-specific failure modes** — MLLMs improving when the diagram is *removed* ([MathVerse](https://arxiv.org/pdf/2403.14624)).
 - **Hallucination in mathematical derivations and proofs**.
 - **Language transfer and localisation** — [HRM8K](https://arxiv.org/pdf/2501.02448), PolyMath gaps.
 - **Multi-agent coordination and correlated errors** — reviewer-pleasing bias / false consensus, non-termination death spirals, LaTeX-typesetting-creates-false-rigor (from the [AI co-mathematician](https://arxiv.org/pdf/2605.06651) deployment).
-- **Energy, carbon, and access**.
+- **Energy, carbon, and access** — cost per verified success as a common unit; the [ARC Prize leaderboard](https://arcprize.org/leaderboard) reports verified cost per task.
 
 ---
 
@@ -535,7 +631,7 @@ Contributions are welcome — please open a PR that:
 2. Uses the format `**[Title](pdf-url)** — Authors. *Venue Year.*`
 3. Keeps the table-of-contents anchors in sync.
 4. For new datasets, adds a row to the appropriate dataset table (with a `[PDF]` link).
-5. For new model results that update an SOTA cell in the **Benchmark Saturation** table, also note the protocol (Pass@1 / Pass@k / tree search / TTRL).
+5. For new model results in the **Reported Performance** tables, state the protocol (one sample, mean@k, majority vote, reranking, pass@k with its budget, tools) and the benchmark split or release.
 
 If you'd like to suggest a structural change (new section, re-categorisation, alternative ordering), open an issue first so we can discuss.
 
@@ -548,5 +644,5 @@ This repository's content (the curated list, summaries, and figures) is released
 ---
 
 <div align="center">
-<sub>Made with care for the AI-for-mathematics community. Last updated <strong>July 2026</strong>.</sub>
+<sub>Made with care for the AI-for-mathematics community. Last updated <strong>December 2026</strong>.</sub>
 </div>
