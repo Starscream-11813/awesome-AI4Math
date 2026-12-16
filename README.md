@@ -6,6 +6,7 @@
 <p>
 <a href="https://github.com/sindresorhus/awesome#readme"><img alt="Awesome" src="https://awesome.re/badge.svg"></a>
 <a href="https://arxiv.org/abs/2606.08728"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2606.08728-b31b1b.svg?style=flat"></a>
+<a href="https://awesome-ai4math.github.io/"><img alt="Project page" src="https://img.shields.io/badge/Project-Page-0a7ea4.svg?style=flat"></a>
 <a href="#citation"><img alt="Citation" src="https://img.shields.io/badge/BibTeX-cite-blue.svg?style=flat"></a>
 <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT-green.svg?style=flat"></a>
 <img alt="Last updated" src="https://img.shields.io/badge/last%20updated-December%202026-informational.svg?style=flat">
@@ -14,6 +15,8 @@
 </p>
 
 <p><em>A companion resource hub for the survey paper. This page indexes every system, dataset, benchmark, and methodology the survey discusses, organised by the same four-axis taxonomy: <strong>informal text-only · multimodal · formal · discovery</strong>.</em></p>
+
+<p>🌐 <strong>Project page:</strong> <a href="https://awesome-ai4math.github.io/">awesome-ai4math.github.io</a> — an interactive timeline, taxonomy, audited benchmark results, and searchable references.</p>
 
 </div>
 
