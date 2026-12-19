@@ -450,6 +450,7 @@ The same files are attached to the arXiv record as ancillary files.
 - **[AI co-mathematician — Accelerating mathematicians with agentic AI](https://arxiv.org/pdf/2605.06651)** — Zheng et al. *arXiv:2605.06651, 2026.* — Google's hierarchical agent workbench; 23 of 48 FrontierMath Tier 4 problems in a run by Epoch AI; reports non-trivial contributions to work on Kourovka 21.10, Stirling log-concavity, and a Hamiltonian perturbation lemma.
 - **[Aletheia — Towards autonomous mathematics research](https://arxiv.org/pdf/2602.10177)** — Feng et al. *arXiv:2602.10177, 2026.*
 - **[Local Bernstein theory, and lower bounds for Lebesgue constants](https://arxiv.org/pdf/2603.21453)** — Tao. *arXiv:2603.21453, 2026.* — AlphaEvolve experiments and a ChatGPT-proved factor bound.
+- **[TheoremOS](https://github.com/HuggingMath/theorem-os-harness)** — Zhenhao Liu and TheoremOS contributors. *GitHub release, 2026.* — A Lean 4 workbench where researchers and AI agents develop proofs together and check them against the original statements.
 
 ---
 
