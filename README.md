@@ -279,6 +279,7 @@ The same files are attached to the arXiv record as ancillary files.
 - **[MAGDi — Structured distillation of multi-agent interaction graphs](https://arxiv.org/pdf/2402.01620)** — Chen et al. *ICML, 2024.*
 - **[DMAD — Breaking mental set through diverse multi-agent debate](https://proceedings.iclr.cc/paper_files/paper/2025/hash/3de667dab3b3d812583abc0a786139a0-Abstract-Conference.html)** — Liu et al. *ICLR, 2025.*
 - **[Latent Agents — Internalized multi-agent debate](https://arxiv.org/pdf/2604.24881)** — Yi et al. *arXiv:2604.24881, 2026.*
+- **[NeuroMAS — Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning](https://arxiv.org/pdf/2605.16757)** — Lu et al. *STAI-X, 2026.*
 
 ### Math-Specialized Foundation Models
 
