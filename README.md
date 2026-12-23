@@ -436,6 +436,7 @@ The same files are attached to the arXiv record as ancillary files.
 - **[AlphaEvolve — A coding agent for scientific and algorithmic discovery](https://arxiv.org/pdf/2506.13131)** — Novikov et al. *arXiv:2506.13131, 2025.* — improved Strassen on 4×4 complex matrices (48 mult.).
 - **[Mathematical exploration and discovery at scale](https://arxiv.org/pdf/2511.02864)** — Georgiev, Gómez-Serrano, Tao, Wagner. *arXiv:2511.02864, 2025.* — 67 problems across analysis, combinatorics, geometry, number theory.
 - **[TTT-Discover — Learning to discover at test time](https://arxiv.org/pdf/2601.16175)** — Yuksekgonul et al. *arXiv:2601.16175, 2026.* — the 0.380876 minimum-overlap construction.
+- **[Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves](https://arxiv.org/pdf/2612.29654)** — Barton. *arXiv:2612.29654, 2026.* — 12-mul cubic resultant over any commutative ring, `< 2^(0.34n)` all-density modular subset-sum, and zero-import Lean 4 formalizations ([code](https://github.com/ProjectDXAI/math)).
 
 ### Erdős Workflow & AI-Assisted Solves
 
@@ -450,6 +451,7 @@ The same files are attached to the arXiv record as ancillary files.
 - **[AI co-mathematician — Accelerating mathematicians with agentic AI](https://arxiv.org/pdf/2605.06651)** — Zheng et al. *arXiv:2605.06651, 2026.* — Google's hierarchical agent workbench; 23 of 48 FrontierMath Tier 4 problems in a run by Epoch AI; reports non-trivial contributions to work on Kourovka 21.10, Stirling log-concavity, and a Hamiltonian perturbation lemma.
 - **[Aletheia — Towards autonomous mathematics research](https://arxiv.org/pdf/2602.10177)** — Feng et al. *arXiv:2602.10177, 2026.*
 - **[Local Bernstein theory, and lower bounds for Lebesgue constants](https://arxiv.org/pdf/2603.21453)** — Tao. *arXiv:2603.21453, 2026.* — AlphaEvolve experiments and a ChatGPT-proved factor bound.
+- **[Amnesic Orchestration — Multi-Model Agentic Mathematical Discovery on Small Token Budgets](https://arxiv.org/pdf/2612.29781)** — Barton & DX Research Group. *arXiv:2612.29781, 2026.* — context-shedding multi-model workbench across 1,916 mathematical discovery episodes (97k median output tokens/episode; [code](https://github.com/ProjectDXAI/math)).
 
 ---
 
