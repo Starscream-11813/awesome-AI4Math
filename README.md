@@ -279,6 +279,7 @@ The same files are attached to the arXiv record as ancillary files.
 - **[MAGDi — Structured distillation of multi-agent interaction graphs](https://arxiv.org/pdf/2402.01620)** — Chen et al. *ICML, 2024.*
 - **[DMAD — Breaking mental set through diverse multi-agent debate](https://proceedings.iclr.cc/paper_files/paper/2025/hash/3de667dab3b3d812583abc0a786139a0-Abstract-Conference.html)** — Liu et al. *ICLR, 2025.*
 - **[Latent Agents — Internalized multi-agent debate](https://arxiv.org/pdf/2604.24881)** — Yi et al. *arXiv:2604.24881, 2026.*
+- **[More Agents Is All You Need](https://arxiv.org/pdf/2402.05120)** — Li et al. *TMLR, 2024.* — scales parallel sampling-and-voting across math and reasoning benchmarks.
 
 ### Math-Specialized Foundation Models
 
@@ -321,6 +322,7 @@ The same files are attached to the arXiv record as ancillary files.
 ### RL Algorithms for Reasoning
 
 - **[PPO — Proximal Policy Optimisation](https://arxiv.org/pdf/1707.06347)** — Schulman et al. *arXiv:1707.06347, 2017.*
+- **[Dual-Clip PPO — Mastering Complex Control in MOBA Games with Deep Reinforcement Learning](https://arxiv.org/pdf/1912.09729)** — Ye et al. *AAAI, 2020.* — introduces lower-bound negative-advantage clipping used in PPO/GRPO RLVR implementations.
 - **[ReMax — REINFORCE-style baseline for LLM alignment](https://arxiv.org/pdf/2310.10505)** — Li et al. *ICML, 2024.*
 - **[RLOO — Back to basics: REINFORCE-style optimisation for RLHF](https://aclanthology.org/2024.acl-long.662.pdf)** — Ahmadian et al. *ACL, 2024.*
 - **[REINFORCE++](https://arxiv.org/pdf/2501.03262)** — Hu et al. *arXiv:2501.03262, 2025.*
